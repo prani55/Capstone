@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/angular-cli.json",
+  "version": 1,
+  "projects": {
+    "client": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/client",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "tsconfig.json",
+            "assets": ["src/favicon.ico"],
+            "styles": ["src/styles.css"]
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": { "browserTarget": "client:build" }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "42435670-8556-4f74-9961-298dbec39eda"
+  },
+  
+}

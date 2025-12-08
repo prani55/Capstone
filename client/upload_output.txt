@@ -1,0 +1,26 @@
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:8080...
+* Established connection to localhost (::1 port 8080) from ::1 port 56012 
+* using HTTP/1.x
+> POST /api/issues/1/attachments HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.16.0
+> Accept: */*
+> Content-Length: 233
+> Content-Type: multipart/form-data; boundary=------------------------qBi4b0v8Vt4wBU6sz7evpM
+> 
+} [233 bytes data]
+* upload completely sent off: 233 bytes
+< HTTP/1.1 200 
+< Vary: Origin
+< Vary: Access-Control-Request-Method
+< Vary: Access-Control-Request-Headers
+< Content-Length: 0
+< Date: Sat, 22 Nov 2025 14:35:50 GMT
+< 
+100   233    0     0  100   233      0   1437 --:--:-- --:--:-- --:--:--  1447
+* Connection #0 to host localhost:8080 left intact

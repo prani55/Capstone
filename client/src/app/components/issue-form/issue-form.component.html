@@ -1,0 +1,105 @@
+<div class="app-shell">
+  <div style="display: flex; justify-content: flex-start; margin-bottom: 24px;">
+    <a routerLink="/" class="btn btn-ghost" style="color: var(--primary);">← Back to Issues</a>
+  </div>
+
+  <div class="form">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <label for="title">Title *</label>
+        <input
+          id="title"
+          formControlName="title"
+          placeholder="Enter a short, descriptive title"
+          aria-required="true"
+          [attr.aria-invalid]="form.get('title')?.invalid && form.get('title')?.touched"
+        />
+        <small style="color: var(--danger);" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+          ⚠️ Title is required
+        </small>
+      </div>
+
+      <div class="form-row">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Describe the issue, steps to reproduce, expected behavior, etc."
+        ></textarea>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 160px; gap: 16px;">
+        <div class="form-row">
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+            <option value="OPEN">🔵 Open</option>
+            <option value="IN_PROGRESS">🟡 In Progress</option>
+            <option value="CLOSED">🟢 Closed</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="priority">Priority</label>
+          <select id="priority" formControlName="priority">
+            <option value="LOW">📗 Low</option>
+            <option value="MEDIUM">📙 Medium</option>
+            <option value="HIGH">📕 High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row attachments">
+        <label for="files">Attachments (Optional)</label>
+        <input
+          id="files"
+          type="file"
+          (change)="onFiles($event)"
+          multiple
+          aria-describedby="fileHelp"
+          style="padding: 8px;"
+        />
+        <p id="fileHelp" class="text-sm text-muted" style="margin: 6px 0;">
+          Upload multiple files (images, documents, etc.)
+        </p>
+        <ul class="attachment-list" *ngIf="files && files.length">
+          <li *ngFor="let f of files; let idx = index">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span>{{ f.name }}</span>
+              <button
+                type="button"
+                class="btn btn-small btn-ghost"
+                (click)="removeFile(idx)"
+                style="padding: 4px 8px;"
+              >
+                Remove
+              </button>
+            </div>
+            <div class="progress" *ngIf="fileProgress && fileProgress[idx]">
+              <i [style.width.%]="fileProgress[idx].percent"></i>
+            </div>
+            <small class="text-muted" *ngIf="fileProgress && fileProgress[idx]">
+              {{ fileProgress[idx].percent }}% uploaded
+            </small>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/" class="btn btn-ghost">← Cancel</a>
+        <button
+          type="reset"
+          class="btn btn-ghost"
+          (click)="form.reset()"
+        >
+          Reset
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="form.invalid || isSubmitting"
+        >
+          {{ isSubmitting ? 'Saving...' : 'Save Issue' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+-- Schema for Issue Tracker
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  email VARCHAR(150) NOT NULL
+);
+
+CREATE TABLE issues (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  status VARCHAR(50),
+  priority VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  user_id INT,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE attachments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  filename VARCHAR(255),
+  content_type VARCHAR(200),
+  size BIGINT,
+  path VARCHAR(1000),
+  issue_id BIGINT,
+  FOREIGN KEY (issue_id) REFERENCES issues(id)
+);

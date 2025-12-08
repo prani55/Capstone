@@ -1,0 +1,76 @@
+<div class="app-shell">
+  <div class="topbar plain" style="display:flex;align-items:center;justify-content:space-between;">
+    <div></div>
+    <div style="min-width:120px"></div>
+  </div>
+
+  <div class="search-row">
+    <input 
+      [(ngModel)]="q" 
+      placeholder="Search by title or description..." 
+      (keyup.enter)="load()"
+    />
+    <button class="btn btn-primary" (click)="load()" style="padding: 8px 12px;">Search</button>
+    <button class="btn btn-ghost" (click)="clearSearch()" *ngIf="q">Clear</button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="(!issues || !issues.length)" class="card" style="text-align: center; padding: 60px 20px;">
+    <h2 style="font-size: 24px; color: #6b7280; margin: 0;">No issues</h2>
+    <p style="color: #9ca3af; margin: 12px 0 0 0; font-size: 16px;">
+      Create a new issue to get started with tracking your project work.
+    </p>
+    <a routerLink="/new" class="btn btn-primary" style="margin-top: 20px; display: inline-flex;">
+      Create Issue
+    </a>
+  </div>
+
+  <!-- Issues Grid -->
+  <div class="grid" *ngIf="issues && issues.length">
+    <div class="card" *ngFor="let issue of issues">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <h3 style="margin: 0; flex: 1;">
+          <a [routerLink]="['/issue', issue.id]" style="text-decoration: none; color: var(--primary);">
+            {{ issue.title }}
+          </a>
+        </h3>
+        <div style="display: flex; gap: 6px;">
+          <a [routerLink]="['/edit', issue.id]" class="btn btn-small btn-ghost" title="Edit issue">Edit</a>
+          <button 
+            type="button"
+            class="btn btn-small btn-danger" 
+            (click)="deleteIssue(issue.id, issue.title)" 
+            title="Delete issue"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <!-- Status & Priority Chips -->
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <span class="chip" [ngClass]="getStatusClass(issue.status)">
+          {{ getStatusIcon(issue.status) }} {{ issue.status || 'OPEN' }}
+        </span>
+        <span class="chip" [ngClass]="getPriorityClass(issue.priority)">
+          {{ getPriorityIcon(issue.priority) }} {{ issue.priority || 'MEDIUM' }}
+        </span>
+      </div>
+
+      <!-- Description Preview -->
+      <p style="margin: 12px 0; font-size: 14px; line-height: 1.5; color: #4b5563;">
+        {{ issue.description | slice:0:150 }}{{ issue.description && issue.description.length > 150 ? '...' : '' }}
+      </p>
+
+      <!-- Footer -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); color: #9ca3af; font-size: 13px;">
+        <span>{{ issue.createdAt | date:'MMM d, yyyy' }}</span>
+        <span>{{ issue.attachments?.length || 0 }} attachment(s)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <!-- Footer intentionally simplified -->
+  </div>
+</div>

@@ -1,0 +1,12 @@
+﻿{
+    "id":  1,
+    "title":  "Smoke Test Issue",
+    "description":  "Created by smoke test",
+    "status":  "OPEN",
+    "priority":  "LOW",
+    "createdAt":  "2025-11-23T07:13:27.045896600Z",
+    "updatedAt":  "2025-11-23T07:13:27.045896600Z",
+    "attachments":  [
+
+                    ]
+}

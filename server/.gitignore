@@ -1,0 +1,27 @@
+# Java
+**/target/
+*.class
+*.jar
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+server_run.log
+
+# Uploads (don't commit user uploads)
+server/uploads/
+
+# Misc
+.env

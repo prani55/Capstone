@@ -1,0 +1,77 @@
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <h1>{{ issue.title }}</h1>
+    </div>
+    <div class="nav-actions">
+      <a routerLink="/" class="btn btn-ghost" style="color: white; border-color: rgba(255,255,255,0.3);">← Back to Issues</a>
+    </div>
+  </div>
+
+  <div style="display: grid; gap: 16px; max-width: 800px;">
+    <!-- Status & Priority Chips -->
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <span class="chip" [ngClass]="getStatusClass(issue.status)">
+        {{ getStatusIcon(issue.status) }} {{ issue.status }}
+      </span>
+      <span class="chip" [ngClass]="getPriorityClass(issue.priority)">
+        {{ getPriorityIcon(issue.priority) }} {{ issue.priority }}
+      </span>
+      <span class="chip" style="background: #f3f4f6; color: #6b7280; border-color: #d1d5db;">
+        {{ issue.createdAt | date: 'MMM d, yyyy' }}
+      </span>
+    </div>
+
+    <!-- Description Card -->
+    <div class="card">
+      <h3 style="margin-top: 0; color: var(--primary);">📝 Description</h3>
+      <p style="color: #4b5563; line-height: 1.6; margin: 0;">
+        {{ issue.description || '(No description provided)' }}
+      </p>
+    </div>
+
+    <!-- Attachments Card -->
+    <div class="card" *ngIf="issue.attachments && issue.attachments.length">
+      <h3 style="margin-top: 0; color: var(--primary);">Attachments ({{ issue.attachments.length }})</h3>
+      <ul class="attachment-list" style="margin: 0; padding-left: 0;">
+        <li *ngFor="let att of issue.attachments">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span style="color: #4b5563;">{{ att.filename }}</span>
+            <button
+              type="button"
+              class="btn btn-small btn-primary"
+              (click)="download(att)"
+              style="padding: 6px 12px; font-size: 0.85rem;"
+            >
+              Download
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Empty Attachments State -->
+      <div class="card" *ngIf="!issue.attachments || !issue.attachments.length">
+      <p style="color: #9ca3af; text-align: center; margin: 0;">
+        No attachments for this issue
+      </p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a [routerLink]="['/edit', issue.id]" class="btn btn-primary" style="flex: 1; min-width: 120px;">
+        Edit Issue
+      </a>
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="confirmDelete()"
+        style="min-width: 120px;"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+
